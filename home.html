@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EShop - Online Electronics</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+<h1>Welcome to EShop</h1>
+<a href="/cart/">My Cart ({{ cart_count }})</a>
+<hr>
+
+{% for p in products %}
+    <h3>{{ p.name }}</h3>
+    <p>Price: ₹{{ p.price }}</p>
+    <p>{{ p.description }}</p>
+    <a href="/add/{{ p.id }}/">Add to Cart</a>
+    <hr>
+{% endfor %}
+</body>
+</html>
+
+
